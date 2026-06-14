@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>川轻化生存指南 | 校园攻略·学习生活全记录</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s, box-shadow 0.2s;
+        }
+
+        :root {
+            --bg-body: #f4f7fb;
+            --bg-surface: #ffffff;
+            --text-primary: #1e2a3a;
+            --text-secondary: #2c3e4e;
+            --text-muted: #5d6f7f;
+            --border: #e2e8f0;
+            --accent: #0f7b6e;
+            --accent-hover: #0a5c52;
+            --card-shadow: 0 8px 20px rgba(0, 0, 0, 0.03), 0 2px 6px rgba(0, 0, 0, 0.05);
+            --tag-bg: #e0f2fe;
+            --tag-text: #0369a1;
+            --code-bg: #f1f5f9;
+            --quote-border: #0f7b6e;
+            --footer-bg: #f8fafc;
+        }
+
+        [data-theme="dark"] {
+            --bg-body: #12161c;
+            --bg-surface: #1a1f2a;
+            --text-primary: #eef2ff;
+            --text-secondary: #cbd5e6;
+            --text-muted: #94a3b8;
+            --border: #2d3748;
+            --accent: #2dd4bf;
+            --accent-hover: #5eead4;
+            --card-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+            --tag-bg: #1e3a5f;
+            --tag-text: #a5f3fc;
+            --code-bg: #252b3b;
+            --quote-border: #2dd4bf;
+            --footer-bg: #0f1219;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: var(--bg-body);
+            color: var(--text-primary);
+            line-height: 1.5;
+            padding: 1.5rem 1rem;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: var(--bg-surface);
+            border-radius: 36px;
+            box-shadow: var(--card-shadow);
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        /* 头部 */
+        .header {
+            padding: 2rem 2rem 1rem 2rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 1rem;
+            background: var(--bg-surface);
+        }
+
+        .logo-area h1 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #0f7b6e, #2aa79a, #38bdf8);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+        }
+
+        .logo-area p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 6px;
+        }
+
+        .nav-controls {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.3rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 550;
+            color: var(--text-secondary);
+            padding: 0.3rem 0;
+            border-bottom: 2px solid transparent;
+        }
+
+        .nav-links a.active {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+        }
+
+        .theme-toggle {
+            background: var(--bg-body);
+            border: 1px solid var(--border);
+            border-radius: 40px;
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        /* 主要内容区 */
+        .main-content {
+            padding: 2rem;
+            min-height: 550px;
+        }
+
+        /* 首页卡片样式 */
+        .welcome-card {
+            background: var(--bg-body);
+            border-radius: 28px;
+            padding: 1.6rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border);
+        }
+
+        .guide-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .guide-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 1.4rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .guide-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 16px 28px -12px rgba(0,0,0,0.2);
+        }
+
+        .guide-icon {
+            font-size: 2rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .guide-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .guide-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .btn-sm {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            border-radius: 40px;
+            padding: 0.25rem 1rem;
+            font-size: 0.8rem;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .tips-list {
+            background: var(--bg-body);
+            border-radius: 24px;
+            padding: 1.3rem;
+            border-left: 4px solid var(--accent);
+        }
+
+        /* 详情页面样式（生活/学习/地图等） */
+        .page-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .section-block {
+            background: var(--bg-body);
+            border-radius: 24px;
+            padding: 1.6rem;
+            border: 1px solid var(--border);
+        }
+
+        .section-block h2 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            font-size: 1.6rem;
+        }
+
+        .list-styled {
+            padding-left: 1.5rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .list-styled li {
+            margin: 0.6rem 0;
+        }
+
+        .campus-map {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: space-between;
+            margin-top: 1rem;
+        }
+
+        .map-card {
+            background: var(--bg-surface);
+            border-radius: 20px;
+            padding: 1rem;
+            flex: 1;
+            min-width: 160px;
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+
+        .badge {
+            background: var(--accent);
+            color: white;
+            border-radius: 50px;
+            padding: 0.2rem 0.8rem;
+            font-size: 0.7rem;
+            display: inline-block;
+        }
+
+        hr {
+            border-color: var(--border);
+            margin: 0.5rem 0;
+        }
+
+        .footer {
+            border-top: 1px solid var(--border);
+            padding: 1.2rem 2rem;
+            text-align: center;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            background: var(--footer-bg);
+        }
+
+        @media (max-width: 700px) {
+            .header { flex-direction: column; align-items: flex-start; }
+            .main-content { padding: 1.2rem; }
+            .guide-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+<div class="container" id="app">
+    <div class="header">
+        <div class="logo-area">
+            <h1>🎓 川轻化生存指南</h1>
+            <p>四川轻化工大学 · 学习 | 食堂 | 避坑 | 校园秘境</p>
+        </div>
+        <div class="nav-controls">
+            <div class="nav-links" id="navLinks">
+                <a href="#" data-page="home" class="active">🏠 首页</a>
+                <a href="#" data-page="life">🍜 生活指南</a>
+                <a href="#" data-page="study">📚 学习攻略</a>
+                <a href="#" data-page="map">🗺️ 校区地图</a>
+            </div>
+            <button class="theme-toggle" id="themeToggle" aria-label="深色模式">🌙</button>
+        </div>
+    </div>
+
+    <div class="main-content" id="mainContent">
+        <!-- 动态渲染 -->
+        <div>加载校园生存手册...</div>
+    </div>
+
+    <div class="footer">
+        © 2026 川轻化生存指南 · 汇东/李白河/宜宾校区通用 | 学长学姐血泪经验，持续更新
+    </div>
+</div>
+
+<script>
+    // ------------------- 网站数据模型 -------------------
+    // 定义各页面内容 (纯静态SPA)
+    const pagesData = {
+        home: {
+            title: "生存核心",
+            render: () => `
+                <div class="page-container">
+                    <div class="welcome-card">
+                        <h2>🌿 致新川轻化人</h2>
+                        <p>不管你在汇东、李白河还是宜宾校区，这份指南由历届学长学姐共同维护。从抢课攻略到食堂暗号，从自习宝地到快递点，助你丝滑度过大学时光。</p>
+                        <p style="margin-top: 0.5rem;">⭐ <strong>生存第一定律：</strong> 提前规划 + 主动问路 = 少走两年弯路。</p>
+                    </div>
+                    <div class="guide-grid">
+                        <div class="guide-card">
+                            <div class="guide-icon">🍛</div>
+                            <h3>食堂红黑榜</h3>
+                            <p>汇东食府、李白河风味窗口、宜宾燃面实测，省下冤枉钱。</p>
+                            <a href="#" data-nav="life" class="btn-sm">查看详情 →</a>
+                        </div>
+                        <div class="guide-card">
+                            <div class="guide-icon">📖</div>
+                            <h3>期末不挂科秘籍</h3>
+                            <p>历年真题来源、宝藏自习室、图书馆占位技巧。</p>
+                            <a href="#" data-nav="study" class="btn-sm">学习干货 →</a>
+                        </div>
+                        <div class="guide-card">
+                            <div class="guide-icon">🚌</div>
+                            <h3>校车&周边交通</h3>
+                            <p>三校区穿梭巴士时刻表，高铁站/机场到达攻略。</p>
+                            <a href="#" data-nav="map" class="btn-sm">交通指南 →</a>
+                        </div>
+                        <div class="guide-card">
+                            <div class="guide-icon">💡</div>
+                            <h3>避坑经验集</h3>
+                            <p>宿舍选床位、校园网办理、社团防骗指南。</p>
+                            <a href="#" data-nav="life" class="btn-sm">生活智慧 →</a>
+                        </div>
+                    </div>
+                    <div class="tips-list">
+                        <h3>🔔 近期热门提醒</h3>
+                        <ul class="list-styled">
+                            <li>📌 图书馆夏季空调开放时间延长至22:30（汇东校区）</li>
+                            <li>📌 李白河校区新开「深夜食堂」夜宵窗口至22:00</li>
+                            <li>📌 选课系统高峰期技巧：提前登录+多浏览器备用</li>
+                        </ul>
+                    </div>
+                </div>
+            `
+        },
+        life: {
+            title: "生活指南",
+            render: () => `
+                <div class="page-container">
+                    <div class="section-block">
+                        <h2>🍱 食堂 & 美食地图</h2>
+                        <ul class="list-styled">
+                            <li><strong>汇东校区：</strong> 一食堂小炒肉、二食堂干拌冒菜；校外学苑街烤苕皮一绝。</li>
+                            <li><strong>李白河校区：</strong> 三楼民族窗口大盘鸡、音乐餐厅焗饭；东门外夜市烤生蚝。</li>
+                            <li><strong>宜宾校区：</strong> 宜宾燃面（商业街二楼）、自贡冷吃兔小份菜。</li>
+                        </ul>
+                    </div>
+                    <div class="section-block">
+                        <h2>🏠 宿舍生存手册</h2>
+                        <ul class="list-styled">
+                            <li>✅ 必备好物：床帘（遮光）、USB排插、床头挂钩。</li>
+                            <li>✅ 饮水：关注“川轻化后勤”公众号订桶装水，配送上门。</li>
+                            <li>✅ 洗衣：每层楼共享洗衣机，避开晚高峰21-23点。</li>
+                            <li>⚠️ 寝室功率限制800W，吹风机卷发棒一定去专用插座。</li>
+                        </ul>
+                    </div>
+                    <div class="section-block">
+                        <h2>📦 快递/维修/常用电话</h2>
+                        <ul class="list-styled">
+                            <li>📮 汇东校区快递点：后门菜鸟驿站（京东顺丰分开）</li>
+                            <li>📮 李白河校区：体育馆负一层快递超市</li>
+                            <li>🔧 宿舍报修：企业微信“后勤报修”系统，一般半天内响应</li>
+                            <li>☎️ 校园110: 0813-5506110（汇东）</li>
+                        </ul>
+                    </div>
+                </div>
+            `
+        },
+        study: {
+            title: "学习攻略",
+            render: () => `
+                <div class="page-container">
+                    <div class="section-block">
+                        <h2>📚 自习空间评级</h2>
+                        <ul class="list-styled">
+                            <li>🌟 图书馆主楼（汇东）⭐⭐⭐⭐⭐：插座充足，但需早8点前排位。</li>
+                            <li>🌟 李白河校区·尚艺楼自习区⭐⭐⭐⭐：新桌椅+自助打印机。</li>
+                            <li>🌟 宜宾校区·明理楼通宵自习室⭐⭐⭐⭐：期末周开放24h。</li>
+                            <li>📌 教学楼空教室查询：教务系统“空闲教室”功能实用。</li>
+                        </ul>
+                    </div>
+                    <div class="section-block">
+                        <h2>📝 期末不挂科实用资源</h2>
+                        <ul class="list-styled">
+                            <li>📖 历年真题获取：打印店（汇东后门书店）有整理版；学长学姐网盘群。</li>
+                            <li>💻 网课平台：超星/智慧树，务必刷满视频+章节测试。</li>
+                            <li>🧠 学习小组推荐：图书馆研讨室需提前3天预约（川轻化企业微信）。</li>
+                            <li>🏆 奖学金加分项：大创项目、互联网+，关注学院通知。</li>
+                        </ul>
+                    </div>
+                    <div class="section-block">
+                        <h2>🧾 选课/抢课潜规则</h2>
+                        <ul class="list-styled">
+                            <li>⏰ 提前10分钟登录教务系统，用电脑有线网络更稳定。</li>
+                            <li>📱 热门通识课（恋爱心理学、酒文化鉴赏）秒无，备选方案提前列好。</li>
+                            <li>🔁 退课捡漏时间：选课截止前48小时常有余位。</li>
+                        </ul>
+                    </div>
+                </div>
+            `
+        },
+        map: {
+            title: "校区地图指南",
+            render: () => `
+                <div class="page-container">
+                    <div class="section-block">
+                        <h2>📍 三校区核心地标</h2>
+                        <div class="campus-map">
+                            <div class="map-card"><strong>🏛️ 汇东校区</strong><br>行政楼、厚德楼、图书馆、科学会堂、汇东食府</div>
+                            <div class="map-card"><strong>🎨 李白河校区</strong><br>尚艺楼、美术馆、音乐厅、明德楼、网红食堂</div>
+                            <div class="map-card"><strong>⚙️ 宜宾校区</strong><br>明理楼、格物楼、衡法学院、龙兴餐厅</div>
+                        </div>
+                    </div>
+                    <div class="section-block">
+                        <h2>🚌 校际交通 & 校外出行</h2>
+                        <ul class="list-styled">
+                            <li>🚍 通勤校车：汇东—李白河（2元，刷校园卡），时刻表“川轻化微后勤”查询。</li>
+                            <li>🚍 宜宾校区⇔汇东校区：每日两班（需预约），票价10元。</li>
+                            <li>🚕 滴滴/出租：李白河校区打车到自贡高铁站约25分钟。</li>
+                            <li>🚲 共享单车：李白河与宜宾校区有哈啰校园车，办理月卡更划算。</li>
+                        </ul>
+                    </div>
+                    <div class="section-block">
+                        <h2>🗺️ 校园必知“暗号”</h2>
+                        <ul class="list-styled">
+                            <li>“酒都”——宜宾校区附近学生街的代称。</li>
+                            <li>“后门一条街”——汇东校区小吃天堂，推荐土豆饼和狼牙土豆。</li>
+                            <li>“图书馆占位大战”——期末真实写照，记得不要用书占座。</li>
+                        </ul>
+                        <p><span class="badge">干货</span> 高德地图搜索“四川轻化工大学”可查看精确楼栋，建议保存离线地图。</p>
+                    </div>
+                </div>
+            `
+        }
+    };
+
+    // 路由状态
+    let currentPageId = 'home';   // home, life, study, map
+    const mainContentEl = document.getElementById('mainContent');
+
+    // 渲染当前页面
+    function renderPage() {
+        const page = pagesData[currentPageId];
+        if (page) {
+            mainContentEl.innerHTML = page.render();
+        } else {
+            mainContentEl.innerHTML = `<div class="section-block">页面正在建设中，即将开放~</div>`;
+        }
+        // 高亮导航栏
+        highlightNav(currentPageId);
+        // 给页面内所有 data-nav 属性元素绑定内部跳转（卡片按钮跳转）
+        attachInternalLinks();
+    }
+
+    // 导航高亮
+    function highlightNav(activeId) {
+        const navLinks = document.querySelectorAll('#navLinks [data-page]');
+        navLinks.forEach(link => {
+            const linkPage = link.getAttribute('data-page');
+            if (linkPage === activeId) {
+                link.classList.add('active');
+            } else {
+                link.classList.remove('active');
+            }
+        });
+    }
+
+    // 处理内部跳转按钮（首页卡片内导航）
+    function attachInternalLinks() {
+        const internalNavs = document.querySelectorAll('[data-nav]');
+        internalNavs.forEach(el => {
+            // 避免重复绑定
+            if (el.getAttribute('data-listener') === 'true') return;
+            const targetPage = el.getAttribute('data-nav');
+            if (targetPage && pagesData[targetPage]) {
+                el.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    if (currentPageId === targetPage) return;
+                    currentPageId = targetPage;
+                    renderPage();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+                el.setAttribute('data-listener', 'true');
+            }
+        });
+    }
+
+    // 导航栏点击事件（独立监听，避免重复）
+    function bindNavEvents() {
+        const navHome = document.querySelector('[data-page="home"]');
+        const navLife = document.querySelector('[data-page="life"]');
+        const navStudy = document.querySelector('[data-page="study"]');
+        const navMap = document.querySelector('[data-page="map"]');
+        
+        const navHandler = (pageId) => (e) => {
+            e.preventDefault();
+            if (currentPageId === pageId) return;
+            currentPageId = pageId;
+            renderPage();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+        
+        if (navHome) navHome.addEventListener('click', navHandler('home'));
+        if (navLife) navLife.addEventListener('click', navHandler('life'));
+        if (navStudy) navStudy.addEventListener('click', navHandler('study'));
+        if (navMap) navMap.addEventListener('click', navHandler('map'));
+    }
+
+    // 深色/浅色主题
+    function initTheme() {
+        const savedTheme = localStorage.getItem('suse_theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const isDark = savedTheme === 'dark' || (!savedTheme && prefersDark);
+        if (isDark) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            document.getElementById('themeToggle').textContent = '☀️';
+        } else {
+            document.documentElement.removeAttribute('data-theme');
+            document.getElementById('themeToggle').textContent = '🌙';
+        }
+    }
+
+    function toggleTheme() {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (isDark) {
+            document.documentElement.removeAttribute('data-theme');
+            localStorage.setItem('suse_theme', 'light');
+            document.getElementById('themeToggle').textContent = '🌙';
+        } else {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            localStorage.setItem('suse_theme', 'dark');
+            document.getElementById('themeToggle').textContent = '☀️';
+        }
+    }
+
+    // 设置默认页面从URL hash初步支持 (可选)
+    function handleHash() {
+        const hash = window.location.hash.slice(1);
+        if (hash && pagesData[hash]) {
+            currentPageId = hash;
+        } else {
+            currentPageId = 'home';
+        }
+        renderPage();
+    }
+
+    function bootstrap() {
+        initTheme();
+        const themeBtn = document.getElementById('themeToggle');
+        if (themeBtn) themeBtn.addEventListener('click', toggleTheme);
+        
+        handleHash(); // 初次渲染
+        bindNavEvents();
+        
+        // 监听hashChange，支持分享链接
+        window.addEventListener('hashchange', () => {
+            const newHash = window.location.hash.slice(1);
+            if (newHash && pagesData[newHash]) {
+                currentPageId = newHash;
+                renderPage();
+            } else if (!newHash) {
+                currentPageId = 'home';
+                renderPage();
+            }
+        });
+        
+        // 额外预防: 如果卡片中“查看详情”等由于动态渲染未能绑定, 利用MutationObserver简单重绑(但renderPage已调用attachInternalLinks)
+        // 保证每次页面变化后内部导航生效
+    }
+
+    // 重写一小部分确保每次点击后内部导航重新绑定(因为动态html更新了)
+    const originalRender = renderPage;
+    window.renderPage = function() {
+        originalRender();
+        attachInternalLinks();
+    };
+    renderPage = function() {
+        originalRender();
+        attachInternalLinks();
+    };
+    
+    bootstrap();
+</script>
+</body>
+</html>
