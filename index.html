@@ -3,47 +3,51 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>川轻化生存指南 | 校园攻略·学习生活全记录</title>
+    <title>游研社 | 游戏经验·王者荣耀·洛克王国·三角洲行动</title>
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s, box-shadow 0.2s;
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s;
         }
 
         :root {
-            --bg-body: #f4f7fb;
+            --bg-body: #f6f7f9;
             --bg-surface: #ffffff;
-            --text-primary: #1e2a3a;
-            --text-secondary: #2c3e4e;
-            --text-muted: #5d6f7f;
+            --text-primary: #1a1e2b;
+            --text-secondary: #4a5568;
+            --text-muted: #7f8c9a;
             --border: #e2e8f0;
-            --accent: #0f7b6e;
-            --accent-hover: #0a5c52;
-            --card-shadow: 0 8px 20px rgba(0, 0, 0, 0.03), 0 2px 6px rgba(0, 0, 0, 0.05);
-            --tag-bg: #e0f2fe;
-            --tag-text: #0369a1;
+            --accent: #d32f2f;
+            --accent-hover: #b71c1c;
+            --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.05);
+            --tag-bg-game1: #fef3c7;
+            --tag-text-game1: #b45309;
+            --tag-bg-game2: #e0f2fe;
+            --tag-text-game2: #0369a1;
+            --tag-bg-game3: #dcfce7;
+            --tag-text-game3: #15803d;
             --code-bg: #f1f5f9;
-            --quote-border: #0f7b6e;
-            --footer-bg: #f8fafc;
         }
 
         [data-theme="dark"] {
-            --bg-body: #12161c;
-            --bg-surface: #1a1f2a;
-            --text-primary: #eef2ff;
-            --text-secondary: #cbd5e6;
+            --bg-body: #121318;
+            --bg-surface: #1e202a;
+            --text-primary: #edf2f7;
+            --text-secondary: #cbd5e1;
             --text-muted: #94a3b8;
-            --border: #2d3748;
-            --accent: #2dd4bf;
-            --accent-hover: #5eead4;
-            --card-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
-            --tag-bg: #1e3a5f;
-            --tag-text: #a5f3fc;
-            --code-bg: #252b3b;
-            --quote-border: #2dd4bf;
-            --footer-bg: #0f1219;
+            --border: #2d2f3a;
+            --accent: #f97316;
+            --accent-hover: #fb923c;
+            --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+            --tag-bg-game1: #3e2a1f;
+            --tag-text-game1: #fcd34d;
+            --tag-bg-game2: #164e63;
+            --tag-text-game2: #7dd3fc;
+            --tag-bg-game3: #14532d;
+            --tag-text-game3: #86efac;
+            --code-bg: #2d2f3c;
         }
 
         body {
@@ -51,20 +55,20 @@
             background: var(--bg-body);
             color: var(--text-primary);
             line-height: 1.5;
-            padding: 1.5rem 1rem;
+            padding: 2rem 1rem;
         }
 
         .container {
-            max-width: 1100px;
+            max-width: 1000px;
             margin: 0 auto;
             background: var(--bg-surface);
-            border-radius: 36px;
+            border-radius: 32px;
             box-shadow: var(--card-shadow);
             overflow: hidden;
             border: 1px solid var(--border);
         }
 
-        /* 头部 */
+        /* header */
         .header {
             padding: 2rem 2rem 1rem 2rem;
             border-bottom: 1px solid var(--border);
@@ -73,17 +77,16 @@
             justify-content: space-between;
             align-items: baseline;
             gap: 1rem;
-            background: var(--bg-surface);
         }
 
         .logo-area h1 {
             font-size: 1.9rem;
             font-weight: 700;
-            background: linear-gradient(135deg, #0f7b6e, #2aa79a, #38bdf8);
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, var(--accent), #f97316, #eab308);
             background-clip: text;
             -webkit-background-clip: text;
             color: transparent;
-            letter-spacing: -0.3px;
         }
 
         .logo-area p {
@@ -129,152 +132,180 @@
             font-size: 1.2rem;
         }
 
-        /* 主要内容区 */
+        /* main */
         .main-content {
             padding: 2rem;
-            min-height: 550px;
+            min-height: 520px;
         }
 
-        /* 首页卡片样式 */
-        .welcome-card {
-            background: var(--bg-body);
-            border-radius: 28px;
-            padding: 1.6rem;
+        /* 游戏分类标签页（仅首页切换） */
+        .game-tabs {
+            display: flex;
+            gap: 0.75rem;
             margin-bottom: 2rem;
-            border: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.75rem;
+            flex-wrap: wrap;
         }
 
-        .guide-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 1.5rem;
-            margin-bottom: 2rem;
-        }
-
-        .guide-card {
-            background: var(--bg-surface);
-            border: 1px solid var(--border);
-            border-radius: 24px;
-            padding: 1.4rem;
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-
-        .guide-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 16px 28px -12px rgba(0,0,0,0.2);
-        }
-
-        .guide-icon {
-            font-size: 2rem;
-            margin-bottom: 0.6rem;
-        }
-
-        .guide-card h3 {
-            font-size: 1.3rem;
-            margin-bottom: 0.4rem;
-        }
-
-        .guide-card p {
-            color: var(--text-muted);
+        .game-tab-btn {
+            background: transparent;
+            border: none;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            font-weight: 600;
             font-size: 0.9rem;
-            margin-bottom: 0.8rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: 0.2s;
         }
 
-        .btn-sm {
-            display: inline-block;
+        .game-tab-btn.active {
             background: var(--accent);
             color: white;
-            border-radius: 40px;
-            padding: 0.25rem 1rem;
-            font-size: 0.8rem;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        /* 文章卡片 */
+        .post-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.8rem;
+        }
+
+        .post-card {
+            background: var(--bg-surface);
+            border-radius: 24px;
+            border: 1px solid var(--border);
+            padding: 1.5rem;
+            transition: transform 0.1s ease, box-shadow 0.2s;
+        }
+
+        .post-card:hover {
+            box-shadow: 0 12px 24px -12px rgba(0, 0, 0, 0.2);
+        }
+
+        .post-title {
+            font-size: 1.5rem;
+            font-weight: 650;
+            margin-bottom: 0.5rem;
+        }
+
+        .post-title a {
             text-decoration: none;
+            color: var(--text-primary);
+        }
+
+        .post-title a:hover {
+            color: var(--accent);
+        }
+
+        .post-meta {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .post-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 0.9rem;
+        }
+
+        .tag {
+            font-size: 0.7rem;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
             font-weight: 500;
         }
 
-        .tips-list {
-            background: var(--bg-body);
-            border-radius: 24px;
-            padding: 1.3rem;
-            border-left: 4px solid var(--accent);
+        .tag.wzry { background: var(--tag-bg-game1); color: var(--tag-text-game1); }
+        .tag.luoke { background: var(--tag-bg-game2); color: var(--tag-text-game2); }
+        .tag.delta { background: var(--tag-bg-game3); color: var(--tag-text-game3); }
+
+        .post-excerpt {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            line-height: 1.6;
         }
 
-        /* 详情页面样式（生活/学习/地图等） */
-        .page-container {
+        .read-more {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* 关于页面定制 */
+        .about-container {
             display: flex;
             flex-direction: column;
-            gap: 2rem;
+            gap: 1.8rem;
         }
-
-        .section-block {
+        .about-card {
             background: var(--bg-body);
-            border-radius: 24px;
-            padding: 1.6rem;
+            border-radius: 28px;
+            padding: 1.8rem;
             border: 1px solid var(--border);
         }
-
-        .section-block h2 {
+        .game-signature {
             display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            margin-bottom: 1rem;
-            font-size: 1.6rem;
-        }
-
-        .list-styled {
-            padding-left: 1.5rem;
-            color: var(--text-secondary);
-            line-height: 1.7;
-        }
-
-        .list-styled li {
-            margin: 0.6rem 0;
-        }
-
-        .campus-map {
-            display: flex;
-            flex-wrap: wrap;
             gap: 1rem;
-            justify-content: space-between;
+            flex-wrap: wrap;
             margin-top: 1rem;
         }
-
-        .map-card {
+        .badge {
             background: var(--bg-surface);
-            border-radius: 20px;
-            padding: 1rem;
-            flex: 1;
-            min-width: 160px;
-            text-align: center;
+            border-radius: 40px;
+            padding: 0.4rem 1rem;
+            font-weight: 500;
+            font-size: 0.8rem;
             border: 1px solid var(--border);
         }
 
-        .badge {
-            background: var(--accent);
-            color: white;
-            border-radius: 50px;
-            padding: 0.2rem 0.8rem;
-            font-size: 0.7rem;
+        /* 文章详情页 */
+        .post-detail h1 {
+            font-size: 2rem;
+            margin-bottom: 0.75rem;
+        }
+        .post-content {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: var(--text-secondary);
+        }
+        .post-content p {
+            margin-bottom: 1rem;
+        }
+        .post-content h2 {
+            font-size: 1.4rem;
+            margin: 1.5rem 0 0.8rem;
+            color: var(--text-primary);
+        }
+        .post-content ul, .post-content ol {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        .back-home {
             display: inline-block;
+            margin-top: 2rem;
+            color: var(--accent);
+            text-decoration: none;
         }
-
-        hr {
-            border-color: var(--border);
-            margin: 0.5rem 0;
-        }
-
         .footer {
             border-top: 1px solid var(--border);
             padding: 1.2rem 2rem;
             text-align: center;
             font-size: 0.75rem;
             color: var(--text-muted);
-            background: var(--footer-bg);
         }
-
-        @media (max-width: 700px) {
+        @media (max-width: 680px) {
             .header { flex-direction: column; align-items: flex-start; }
             .main-content { padding: 1.2rem; }
-            .guide-grid { grid-template-columns: 1fr; }
+            .post-title { font-size: 1.3rem; }
         }
     </style>
 </head>
@@ -282,259 +313,359 @@
 <div class="container" id="app">
     <div class="header">
         <div class="logo-area">
-            <h1>🎓 川轻化生存指南</h1>
-            <p>四川轻化工大学 · 学习 | 食堂 | 避坑 | 校园秘境</p>
+            <h1>🎮 游研茶话会</h1>
+            <p>王者荣耀｜洛克王国｜三角洲行动 · 硬核经验与快乐开黑</p>
         </div>
         <div class="nav-controls">
             <div class="nav-links" id="navLinks">
-                <a href="#" data-page="home" class="active">🏠 首页</a>
-                <a href="#" data-page="life">🍜 生活指南</a>
-                <a href="#" data-page="study">📚 学习攻略</a>
-                <a href="#" data-page="map">🗺️ 校区地图</a>
+                <a href="#" data-page="home" class="active">攻略库</a>
+                <a href="#" data-page="about">关于我</a>
             </div>
-            <button class="theme-toggle" id="themeToggle" aria-label="深色模式">🌙</button>
+            <button class="theme-toggle" id="themeToggle" aria-label="主题切换">🌙</button>
         </div>
     </div>
-
-    <div class="main-content" id="mainContent">
-        <!-- 动态渲染 -->
-        <div>加载校园生存手册...</div>
-    </div>
-
-    <div class="footer">
-        © 2026 川轻化生存指南 · 汇东/李白河/宜宾校区通用 | 学长学姐血泪经验，持续更新
-    </div>
+    <div class="main-content" id="mainContent">加载中...</div>
+    <div class="footer">© 2026 游研茶话会 · 专注游戏热爱，分享上分秘籍与童年回忆</div>
 </div>
 
 <script>
-    // ------------------- 网站数据模型 -------------------
-    // 定义各页面内容 (纯静态SPA)
-    const pagesData = {
-        home: {
-            title: "生存核心",
-            render: () => `
-                <div class="page-container">
-                    <div class="welcome-card">
-                        <h2>🌿 致新川轻化人</h2>
-                        <p>不管你在汇东、李白河还是宜宾校区，这份指南由历届学长学姐共同维护。从抢课攻略到食堂暗号，从自习宝地到快递点，助你丝滑度过大学时光。</p>
-                        <p style="margin-top: 0.5rem;">⭐ <strong>生存第一定律：</strong> 提前规划 + 主动问路 = 少走两年弯路。</p>
-                    </div>
-                    <div class="guide-grid">
-                        <div class="guide-card">
-                            <div class="guide-icon">🍛</div>
-                            <h3>食堂红黑榜</h3>
-                            <p>汇东食府、李白河风味窗口、宜宾燃面实测，省下冤枉钱。</p>
-                            <a href="#" data-nav="life" class="btn-sm">查看详情 →</a>
-                        </div>
-                        <div class="guide-card">
-                            <div class="guide-icon">📖</div>
-                            <h3>期末不挂科秘籍</h3>
-                            <p>历年真题来源、宝藏自习室、图书馆占位技巧。</p>
-                            <a href="#" data-nav="study" class="btn-sm">学习干货 →</a>
-                        </div>
-                        <div class="guide-card">
-                            <div class="guide-icon">🚌</div>
-                            <h3>校车&周边交通</h3>
-                            <p>三校区穿梭巴士时刻表，高铁站/机场到达攻略。</p>
-                            <a href="#" data-nav="map" class="btn-sm">交通指南 →</a>
-                        </div>
-                        <div class="guide-card">
-                            <div class="guide-icon">💡</div>
-                            <h3>避坑经验集</h3>
-                            <p>宿舍选床位、校园网办理、社团防骗指南。</p>
-                            <a href="#" data-nav="life" class="btn-sm">生活智慧 →</a>
-                        </div>
-                    </div>
-                    <div class="tips-list">
-                        <h3>🔔 近期热门提醒</h3>
-                        <ul class="list-styled">
-                            <li>📌 图书馆夏季空调开放时间延长至22:30（汇东校区）</li>
-                            <li>📌 李白河校区新开「深夜食堂」夜宵窗口至22:00</li>
-                            <li>📌 选课系统高峰期技巧：提前登录+多浏览器备用</li>
-                        </ul>
-                    </div>
-                </div>
+    // ------------- 游戏文章数据 (王者/洛克/三角洲) -------------
+    const postsData = [
+        // 王者荣耀 篇
+        {
+            id: "wzry-xiaoqiao",
+            title: "王者荣耀·小乔高阶输出思路：法核如何带节奏",
+            gameCategory: "wzry",
+            date: "2026年06月12日",
+            tags: ["王者荣耀", "法师攻略", "中路"],
+            excerpt: "小乔后期伤害爆炸但前中期容易崩？这套出装+游走思路让你每扇子都致命，团战瞬间蒸发后排。附S32赛季铭文推荐。",
+            content: `
+                <p>小乔作为传统大法师，伤害成型后一扇子半血，但身板脆、没位移。核心思路：前期稳住发育，中期配合打野转线。出装顺序：秘法之靴 → 回响之杖 → 博学者之怒 → 虚无法杖 → 噬神之书/辉月。</p>
+                <h2>💡 节奏要点</h2>
+                <p>1. 二级时快速清线，跟随打野入侵野区或者抓边，二技能预判对面走位；<br>2. 大招不要吝啬，探草、支援直接开启加速效果；<br>3. 后期团战站位靠后，等队友开团再进场。</p>
+                <p>铭文：10梦魇+10狩猎+10心眼。召唤师技能推荐闪现。我靠这套打法单排上荣耀王者，小乔金标到手！</p>
             `
         },
-        life: {
-            title: "生活指南",
-            render: () => `
-                <div class="page-container">
-                    <div class="section-block">
-                        <h2>🍱 食堂 & 美食地图</h2>
-                        <ul class="list-styled">
-                            <li><strong>汇东校区：</strong> 一食堂小炒肉、二食堂干拌冒菜；校外学苑街烤苕皮一绝。</li>
-                            <li><strong>李白河校区：</strong> 三楼民族窗口大盘鸡、音乐餐厅焗饭；东门外夜市烤生蚝。</li>
-                            <li><strong>宜宾校区：</strong> 宜宾燃面（商业街二楼）、自贡冷吃兔小份菜。</li>
-                        </ul>
-                    </div>
-                    <div class="section-block">
-                        <h2>🏠 宿舍生存手册</h2>
-                        <ul class="list-styled">
-                            <li>✅ 必备好物：床帘（遮光）、USB排插、床头挂钩。</li>
-                            <li>✅ 饮水：关注“川轻化后勤”公众号订桶装水，配送上门。</li>
-                            <li>✅ 洗衣：每层楼共享洗衣机，避开晚高峰21-23点。</li>
-                            <li>⚠️ 寝室功率限制800W，吹风机卷发棒一定去专用插座。</li>
-                        </ul>
-                    </div>
-                    <div class="section-block">
-                        <h2>📦 快递/维修/常用电话</h2>
-                        <ul class="list-styled">
-                            <li>📮 汇东校区快递点：后门菜鸟驿站（京东顺丰分开）</li>
-                            <li>📮 李白河校区：体育馆负一层快递超市</li>
-                            <li>🔧 宿舍报修：企业微信“后勤报修”系统，一般半天内响应</li>
-                            <li>☎️ 校园110: 0813-5506110（汇东）</li>
-                        </ul>
-                    </div>
-                </div>
+        {
+            id: "wzry-daye-jing",
+            title: "打野意识进阶：从蓝领到野核，王者50星经验谈",
+            gameCategory: "wzry",
+            date: "2026年06月08日",
+            tags: ["王者荣耀", "打野", "意识"],
+            excerpt: "真正决定胜负的不是操作，而是刷野路线与地图阅读。分享三种开局思路以及逆风偷发育心得。",
+            content: `
+                <p>打野位是游戏引擎。顺风反野控龙，逆风带线牵制。红蓝开需要根据双方阵容决定：对面入侵强就反向开。</p>
+                <p>重点观察2分钟龙坑团，提前给信号。中期多利用草丛视野蹲伏，击杀对方核心后立刻推塔。玩好打野必须记住敌方buff刷新时间。</p>
+                <p>代表英雄：裴擒虎、镜、露娜。但蓝领如阿古朵、白起打野一样能上大分。团队节奏永远大于个人秀。</p>
             `
         },
-        study: {
-            title: "学习攻略",
-            render: () => `
-                <div class="page-container">
-                    <div class="section-block">
-                        <h2>📚 自习空间评级</h2>
-                        <ul class="list-styled">
-                            <li>🌟 图书馆主楼（汇东）⭐⭐⭐⭐⭐：插座充足，但需早8点前排位。</li>
-                            <li>🌟 李白河校区·尚艺楼自习区⭐⭐⭐⭐：新桌椅+自助打印机。</li>
-                            <li>🌟 宜宾校区·明理楼通宵自习室⭐⭐⭐⭐：期末周开放24h。</li>
-                            <li>📌 教学楼空教室查询：教务系统“空闲教室”功能实用。</li>
-                        </ul>
-                    </div>
-                    <div class="section-block">
-                        <h2>📝 期末不挂科实用资源</h2>
-                        <ul class="list-styled">
-                            <li>📖 历年真题获取：打印店（汇东后门书店）有整理版；学长学姐网盘群。</li>
-                            <li>💻 网课平台：超星/智慧树，务必刷满视频+章节测试。</li>
-                            <li>🧠 学习小组推荐：图书馆研讨室需提前3天预约（川轻化企业微信）。</li>
-                            <li>🏆 奖学金加分项：大创项目、互联网+，关注学院通知。</li>
-                        </ul>
-                    </div>
-                    <div class="section-block">
-                        <h2>🧾 选课/抢课潜规则</h2>
-                        <ul class="list-styled">
-                            <li>⏰ 提前10分钟登录教务系统，用电脑有线网络更稳定。</li>
-                            <li>📱 热门通识课（恋爱心理学、酒文化鉴赏）秒无，备选方案提前列好。</li>
-                            <li>🔁 退课捡漏时间：选课截止前48小时常有余位。</li>
-                        </ul>
-                    </div>
-                </div>
+        // 洛克王国 篇 (童年经典/回归攻略)
+        {
+            id: "luoke-guihua",
+            title: "洛克王国2026版·回归玩家速成指南",
+            gameCategory: "luoke",
+            date: "2026年06月05日",
+            tags: ["洛克王国", "回归攻略", "宠物培养"],
+            excerpt: "十年洛克老玩家带你重回魔法学院，当前版本最强PVE宠物推荐，通天塔/星辰塔一键配置。",
+            content: `
+                <p>很多小洛克回归后不知道练什么。现在最值得获取的PVE神宠：碧水灵兽（打星辰塔）、魔武、末日审判者。通过新手活动能拿到圣光迪莫，但碧水灵兽永远滴神。</p>
+                <h2>🔧 快速发育流程</h2>
+                <p>第一步：先把等级升到100级，利用经验分配器；第二步：刷级圣地——万神殿，配合双倍经验时间；第三步：获取蓝色精粹召唤奉神系列。</p>
+                <p>洛克王国依旧延续回合制魅力，性格推荐：固执/开朗。爱好收集的玩家记得每天做日常得钻石💎，白嫖年费不是梦！</p>
             `
         },
-        map: {
-            title: "校区地图指南",
-            render: () => `
-                <div class="page-container">
-                    <div class="section-block">
-                        <h2>📍 三校区核心地标</h2>
-                        <div class="campus-map">
-                            <div class="map-card"><strong>🏛️ 汇东校区</strong><br>行政楼、厚德楼、图书馆、科学会堂、汇东食府</div>
-                            <div class="map-card"><strong>🎨 李白河校区</strong><br>尚艺楼、美术馆、音乐厅、明德楼、网红食堂</div>
-                            <div class="map-card"><strong>⚙️ 宜宾校区</strong><br>明理楼、格物楼、衡法学院、龙兴餐厅</div>
-                        </div>
-                    </div>
-                    <div class="section-block">
-                        <h2>🚌 校际交通 & 校外出行</h2>
-                        <ul class="list-styled">
-                            <li>🚍 通勤校车：汇东—李白河（2元，刷校园卡），时刻表“川轻化微后勤”查询。</li>
-                            <li>🚍 宜宾校区⇔汇东校区：每日两班（需预约），票价10元。</li>
-                            <li>🚕 滴滴/出租：李白河校区打车到自贡高铁站约25分钟。</li>
-                            <li>🚲 共享单车：李白河与宜宾校区有哈啰校园车，办理月卡更划算。</li>
-                        </ul>
-                    </div>
-                    <div class="section-block">
-                        <h2>🗺️ 校园必知“暗号”</h2>
-                        <ul class="list-styled">
-                            <li>“酒都”——宜宾校区附近学生街的代称。</li>
-                            <li>“后门一条街”——汇东校区小吃天堂，推荐土豆饼和狼牙土豆。</li>
-                            <li>“图书馆占位大战”——期末真实写照，记得不要用书占座。</li>
-                        </ul>
-                        <p><span class="badge">干货</span> 高德地图搜索“四川轻化工大学”可查看精确楼栋，建议保存离线地图。</p>
-                    </div>
-                </div>
+        {
+            id: "luoke-pvp-tiyan",
+            title: "天梯赛大师心得：主流阵容与联防思路",
+            gameCategory: "luoke",
+            date: "2026年06月01日",
+            tags: ["洛克王国", "PVP", "阵容搭配"],
+            excerpt: "奉神+破晓+龙王阵容解析，如何预判对手换宠打出属性压制。",
+            content: `
+                <p>洛克天梯环境目前为“机械系与神火系”互殴。推荐阵容：破晓凯瑞尔（双形态）、青钟翾狐、乾镜双凤、圣湮伊莱娜。</p>
+                <p>起手尽量用抗性高的宠物试探，保留关键技能PP。对面有物攻强化时，及时上物抗盾。学会“删PP”战术，消耗对面核心宠。上赛季我靠这套阵容冲到高级训练师。</p>
+            `
+        },
+        // 三角洲行动 篇 (硬核射击/战术)
+        {
+            id: "delta-jichu",
+            title: "三角洲行动新手必看：干员选择与改枪技巧",
+            gameCategory: "delta",
+            date: "2026年06月10日",
+            tags: ["三角洲行动", "FPS", "改枪"],
+            excerpt: "无论你是战地老手还是刚接触 Hazard Ops，这篇从零开始的干员梯度+枪械改装让你迅速成为小队核心。",
+            content: `
+                <p>三角洲行动（Delta Force）强调战术配合与真实枪感。新手推荐干员：急救兵“蜂医”或者侦察“露娜”。擅长治疗能极大提高队伍容错率。</p>
+                <p>改枪核心思路：后坐力控制 > 举镜速度 > 射程。突击步枪如M4A1、K416配长枪管+垂直握把+红点镜。地图意识极为重要，多利用烟雾弹和重生信标。</p>
+                <p>危险物质模式里优先搜集情报，撤离时别贪。单人行动容易暴毙，跟着队友脚步声走！ </p>
+            `
+        },
+        {
+            id: "delta-tactics",
+            title: "三角洲行动·高端局战术：拉枪身位与地图控制",
+            gameCategory: "delta",
+            date: "2026年06月03日",
+            tags: ["三角洲行动", "战术", "身法"],
+            excerpt: "用职业哥的预瞄思维，提前枪＋peek技巧瞬间提升KD，零号大坝地图攻防详解。",
+            content: `
+                <p>高端局玩的是信息差。在对枪前先跳peek获得视野，利用滑铲取消声音，在拐角处用腰射提前枪。推荐使用短剑Vector或M14卡宾。</p>
+                <p>地图“零号大坝”重点争夺B2控制室，带阔剑地雷防守侧路。投掷物必须带闪和燃烧弹。单排多用标记系统，和多排打交叉火力。相信我，练好身法后场均15杀很轻松。</p>
+                <p>冲刺+蹲下+跳跃组合能让对手难以瞄准，多跑图练习预瞄点。</p>
             `
         }
-    };
+    ];
+
+    // 辅助函数
+    function escapeHtml(str) {
+        if(!str) return '';
+        return str.replace(/[&<>]/g, function(m){
+            if(m === '&') return '&amp;';
+            if(m === '<') return '&lt;';
+            if(m === '>') return '&gt;';
+            return m;
+        }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, c=>c);
+    }
+
+    // 获取游戏分类标签样式
+    function getTagClass(game){
+        if(game === 'wzry') return 'tag wzry';
+        if(game === 'luoke') return 'tag luoke';
+        return 'tag delta';
+    }
+    function getTagName(category){
+        if(category === 'wzry') return '王者荣耀';
+        if(category === 'luoke') return '洛克王国';
+        return '三角洲行动';
+    }
+
+    // 渲染首页 (分类筛选)
+    let currentFilter = 'all'; // all, wzry, luoke, delta
+    function renderHomePage() {
+        let filteredPosts = [];
+        if(currentFilter === 'all'){
+            filteredPosts = [...postsData];
+        } else {
+            filteredPosts = postsData.filter(p => p.gameCategory === currentFilter);
+        }
+        if(filteredPosts.length === 0){
+            return `<div style="text-align:center; padding: 3rem;">📭 暂无该分类文章，换个标签试试～</div>`;
+        }
+        let postsHtml = `<div class="post-list">`;
+        filteredPosts.forEach(post => {
+            postsHtml += `
+                <article class="post-card">
+                    <h2 class="post-title"><a href="#" data-post-id="${post.id}" class="post-link">${escapeHtml(post.title)}</a></h2>
+                    <div class="post-meta">
+                        <span>📅 ${escapeHtml(post.date)}</span>
+                        <span>🎮 ${getTagName(post.gameCategory)}</span>
+                    </div>
+                    <div class="post-tags">
+                        ${post.tags.map(t => `<span class="${getTagClass(post.gameCategory)}">${escapeHtml(t)}</span>`).join('')}
+                    </div>
+                    <div class="post-excerpt">${escapeHtml(post.excerpt)}</div>
+                    <a href="#" data-post-id="${post.id}" class="read-more post-link">阅读全文 →</a>
+                </article>
+            `;
+        });
+        postsHtml += `</div>`;
+        return postsHtml;
+    }
+
+    // 游戏分类tab HTML
+    function renderGameTabs() {
+        return `
+            <div class="game-tabs">
+                <button class="game-tab-btn ${currentFilter === 'all' ? 'active' : ''}" data-filter="all">🎮 全部</button>
+                <button class="game-tab-btn ${currentFilter === 'wzry' ? 'active' : ''}" data-filter="wzry">⚔️ 王者荣耀</button>
+                <button class="game-tab-btn ${currentFilter === 'luoke' ? 'active' : ''}" data-filter="luoke">🧙 洛克王国</button>
+                <button class="game-tab-btn ${currentFilter === 'delta' ? 'active' : ''}" data-filter="delta">🔫 三角洲行动</button>
+            </div>
+        `;
+    }
+
+    // 关于页面（融合三大游戏）
+    function renderAboutPage() {
+        return `
+            <div class="about-container">
+                <div class="about-card">
+                    <h2>🎧 游戏玩家 · 千场老手</h2>
+                    <p>你好，我是老K，一个从洛克王国页游时代玩到三角洲行动硬核射击的资深玩家。王者荣耀连续10赛季荣耀王者，洛克王国集齐五奉神，三角洲行动危险物质全图撤离率70%。</p>
+                    <p>这个博客专门分享实战干货：意识、出装、身法、宠物培养，拒绝空谈理论。我相信游戏不仅是消遣，更是一门值得钻研的艺术。</p>
+                    <div class="game-signature">
+                        <span class="badge">🏆 王者荣耀 · 国服小乔/镜</span>
+                        <span class="badge">🧪 洛克王国 · 天梯高级训练师</span>
+                        <span class="badge">💣 三角洲行动 · 战术大师</span>
+                    </div>
+                    <p style="margin-top:1rem;">📬 开黑交流/投稿经验：<strong>gamer@yanyan.com</strong>  ｜  直播平台房间号：游研老K</p>
+                </div>
+                <div class="about-card">
+                    <h3>📢 近期更新计划</h3>
+                    <ul style="margin-left: 1.2rem; color: var(--text-secondary);">
+                        <li>王者荣耀S32赛季全打野梯度解析</li>
+                        <li>洛克王国星辰之塔一键最优打法</li>
+                        <li>三角洲行动机密大文档全收集路线</li>
+                    </ul>
+                </div>
+            </div>
+        `;
+    }
+
+    // 文章详情
+    function renderPostDetail(postId) {
+        const post = postsData.find(p => p.id === postId);
+        if(!post){
+            return `<div>文章走丢啦～ <a href="#" data-page="home" class="back-home">返回攻略库</a></div>`;
+        }
+        return `
+            <div class="post-detail">
+                <h1>${escapeHtml(post.title)}</h1>
+                <div class="post-meta" style="margin-bottom:1rem;">
+                    <span>📅 ${escapeHtml(post.date)}</span>
+                    <span>🏷️ ${post.tags.map(t=>escapeHtml(t)).join(' · ')}</span>
+                </div>
+                <div class="post-content">
+                    ${post.content}
+                </div>
+                <a href="#" data-page="home" class="back-home">← 返回攻略列表</a>
+            </div>
+        `;
+    }
 
     // 路由状态
-    let currentPageId = 'home';   // home, life, study, map
+    let currentPage = 'home';      // home, about, post
+    let currentPostId = null;
+
     const mainContentEl = document.getElementById('mainContent');
+    let currentFilterLocal = 'all';
 
-    // 渲染当前页面
-    function renderPage() {
-        const page = pagesData[currentPageId];
-        if (page) {
-            mainContentEl.innerHTML = page.render();
-        } else {
-            mainContentEl.innerHTML = `<div class="section-block">页面正在建设中，即将开放~</div>`;
-        }
-        // 高亮导航栏
-        highlightNav(currentPageId);
-        // 给页面内所有 data-nav 属性元素绑定内部跳转（卡片按钮跳转）
-        attachInternalLinks();
-    }
-
-    // 导航高亮
-    function highlightNav(activeId) {
-        const navLinks = document.querySelectorAll('#navLinks [data-page]');
-        navLinks.forEach(link => {
-            const linkPage = link.getAttribute('data-page');
-            if (linkPage === activeId) {
-                link.classList.add('active');
-            } else {
-                link.classList.remove('active');
-            }
-        });
-    }
-
-    // 处理内部跳转按钮（首页卡片内导航）
-    function attachInternalLinks() {
-        const internalNavs = document.querySelectorAll('[data-nav]');
-        internalNavs.forEach(el => {
-            // 避免重复绑定
-            if (el.getAttribute('data-listener') === 'true') return;
-            const targetPage = el.getAttribute('data-nav');
-            if (targetPage && pagesData[targetPage]) {
-                el.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    if (currentPageId === targetPage) return;
-                    currentPageId = targetPage;
-                    renderPage();
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
+    function render() {
+        if(currentPage === 'home') {
+            let tabsHtml = renderGameTabs();
+            let postsHtml = renderHomePage();
+            mainContentEl.innerHTML = tabsHtml + postsHtml;
+            // 绑定分类按钮事件
+            document.querySelectorAll('.game-tab-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const filter = btn.getAttribute('data-filter');
+                    if(filter) {
+                        currentFilter = filter;
+                        currentFilterLocal = filter;
+                        render(); // 刷新首页
+                        // 保持页面高亮 路由home
+                        updateNavActive('home');
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }
                 });
-                el.setAttribute('data-listener', 'true');
+            });
+            // 绑定文章链接
+            document.querySelectorAll('.post-link').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const id = link.getAttribute('data-post-id');
+                    if(id){
+                        currentPage = 'post';
+                        currentPostId = id;
+                        render();
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }
+                });
+            });
+            updateNavActive('home');
+        } 
+        else if(currentPage === 'about') {
+            mainContentEl.innerHTML = renderAboutPage();
+            updateNavActive('about');
+            // 返回导航由全局监听负责
+        }
+        else if(currentPage === 'post' && currentPostId) {
+            mainContentEl.innerHTML = renderPostDetail(currentPostId);
+            updateNavActive(null);
+            const backLink = mainContentEl.querySelector('.back-home');
+            if(backLink){
+                backLink.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    currentPage = 'home';
+                    currentPostId = null;
+                    render();
+                });
             }
-        });
+        }
+        attachNavEvents();
     }
 
-    // 导航栏点击事件（独立监听，避免重复）
-    function bindNavEvents() {
+    function updateNavActive(page) {
         const navHome = document.querySelector('[data-page="home"]');
-        const navLife = document.querySelector('[data-page="life"]');
-        const navStudy = document.querySelector('[data-page="study"]');
-        const navMap = document.querySelector('[data-page="map"]');
-        
-        const navHandler = (pageId) => (e) => {
-            e.preventDefault();
-            if (currentPageId === pageId) return;
-            currentPageId = pageId;
-            renderPage();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        };
-        
-        if (navHome) navHome.addEventListener('click', navHandler('home'));
-        if (navLife) navLife.addEventListener('click', navHandler('life'));
-        if (navStudy) navStudy.addEventListener('click', navHandler('study'));
-        if (navMap) navMap.addEventListener('click', navHandler('map'));
+        const navAbout = document.querySelector('[data-page="about"]');
+        if(navHome && navAbout){
+            if(page === 'home'){
+                navHome.classList.add('active');
+                navAbout.classList.remove('active');
+            } else if(page === 'about'){
+                navAbout.classList.add('active');
+                navHome.classList.remove('active');
+            } else {
+                navHome.classList.remove('active');
+                navAbout.classList.remove('active');
+            }
+        }
     }
 
-    // 深色/浅色主题
+    function attachNavEvents() {
+        const homeNav = document.querySelector('[data-page="home"]');
+        const aboutNav = document.querySelector('[data-page="about"]');
+        if(homeNav && !homeNav._listener) {
+            const clone = homeNav.cloneNode(true);
+            homeNav.parentNode.replaceChild(clone, homeNav);
+            clone.addEventListener('click', (e) => {
+                e.preventDefault();
+                if(currentPage === 'home') return;
+                currentPage = 'home';
+                currentPostId = null;
+                currentFilter = currentFilterLocal;
+                render();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+            clone._listener = true;
+        }
+        if(aboutNav && !aboutNav._listener) {
+            const cloneAbout = aboutNav.cloneNode(true);
+            aboutNav.parentNode.replaceChild(cloneAbout, aboutNav);
+            cloneAbout.addEventListener('click', (e) => {
+                e.preventDefault();
+                if(currentPage === 'about') return;
+                currentPage = 'about';
+                currentPostId = null;
+                render();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+            cloneAbout._listener = true;
+        }
+        // 全局捕获已存在的导航区点击兜底
+        const navWrap = document.getElementById('navLinks');
+        if(navWrap && !navWrap._global){
+            navWrap.addEventListener('click', (e) => {
+                const target = e.target.closest('[data-page]');
+                if(target && target.getAttribute('data-page') === 'home' && currentPage !== 'home'){
+                    e.preventDefault();
+                    currentPage = 'home';
+                    currentPostId = null;
+                    render();
+                } else if(target && target.getAttribute('data-page') === 'about' && currentPage !== 'about'){
+                    e.preventDefault();
+                    currentPage = 'about';
+                    currentPostId = null;
+                    render();
+                }
+            });
+            navWrap._global = true;
+        }
+    }
+
+    // 主题切换
     function initTheme() {
-        const savedTheme = localStorage.getItem('suse_theme');
-        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        const isDark = savedTheme === 'dark' || (!savedTheme && prefersDark);
-        if (isDark) {
+        const saved = localStorage.getItem('game-blog-theme');
+        const darkMode = saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        if(darkMode){
             document.documentElement.setAttribute('data-theme', 'dark');
             document.getElementById('themeToggle').textContent = '☀️';
         } else {
@@ -542,66 +673,27 @@
             document.getElementById('themeToggle').textContent = '🌙';
         }
     }
-
     function toggleTheme() {
         const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-        if (isDark) {
+        if(isDark){
             document.documentElement.removeAttribute('data-theme');
-            localStorage.setItem('suse_theme', 'light');
+            localStorage.setItem('game-blog-theme', 'light');
             document.getElementById('themeToggle').textContent = '🌙';
         } else {
             document.documentElement.setAttribute('data-theme', 'dark');
-            localStorage.setItem('suse_theme', 'dark');
+            localStorage.setItem('game-blog-theme', 'dark');
             document.getElementById('themeToggle').textContent = '☀️';
         }
     }
 
-    // 设置默认页面从URL hash初步支持 (可选)
-    function handleHash() {
-        const hash = window.location.hash.slice(1);
-        if (hash && pagesData[hash]) {
-            currentPageId = hash;
-        } else {
-            currentPageId = 'home';
-        }
-        renderPage();
-    }
-
-    function bootstrap() {
+    function bootstrap(){
         initTheme();
+        currentFilter = 'all';
+        currentFilterLocal = 'all';
+        render();
         const themeBtn = document.getElementById('themeToggle');
-        if (themeBtn) themeBtn.addEventListener('click', toggleTheme);
-        
-        handleHash(); // 初次渲染
-        bindNavEvents();
-        
-        // 监听hashChange，支持分享链接
-        window.addEventListener('hashchange', () => {
-            const newHash = window.location.hash.slice(1);
-            if (newHash && pagesData[newHash]) {
-                currentPageId = newHash;
-                renderPage();
-            } else if (!newHash) {
-                currentPageId = 'home';
-                renderPage();
-            }
-        });
-        
-        // 额外预防: 如果卡片中“查看详情”等由于动态渲染未能绑定, 利用MutationObserver简单重绑(但renderPage已调用attachInternalLinks)
-        // 保证每次页面变化后内部导航生效
+        if(themeBtn) themeBtn.addEventListener('click', toggleTheme);
     }
-
-    // 重写一小部分确保每次点击后内部导航重新绑定(因为动态html更新了)
-    const originalRender = renderPage;
-    window.renderPage = function() {
-        originalRender();
-        attachInternalLinks();
-    };
-    renderPage = function() {
-        originalRender();
-        attachInternalLinks();
-    };
-    
     bootstrap();
 </script>
 </body>
